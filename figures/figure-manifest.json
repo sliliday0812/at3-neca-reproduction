@@ -9,7 +9,7 @@
     "data/evaluation_only/reference_A.npy": "dac51f7ab18ecae895bad0c5052bc0c7b82f5c4fb6c4a4683bc9206725fb7406"
   },
   "matplotlib_version": "3.11.2",
-  "numpy_version": "2.5.5",
+  "numpy_version": "1.26.2",
   "figures": [
     {
       "file": "01_inputs_and_3d.png",
@@ -54,7 +54,7 @@
         2420,
         792
       ],
-      "sha256": "a9b63ac8eef9f6c0156dc5333fa7569069a7d68065b774ded06ed5dd610b902a"
+      "sha256": "74b7cd3e1f12cc233e966aee8c853c79672e90112fc7d447fe58f9be94a988b7"
     }
   ],
   "software_reference": "Kassis et al.2026, Scientific Agent Skills, arXiv2609.00065 https://doi.org/10.48550/arXiv.2609.00065"
