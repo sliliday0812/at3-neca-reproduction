@@ -69,9 +69,9 @@ for col,case in enumerate(['C0','C1','C2']):
     d=ROOT/'results/historical'/case
     vol=np.load(d/'final_volume.npy')>.5;met=json.loads((d/'evaluation.json').read_text())
     axs[col].imshow(vol.max(axis=2).T,cmap='gray',vmin=0,vmax=1,origin='lower',interpolation='nearest')
-    condition={'C0':'Synchronized','C1':'View B translated2mm','C2':'View B local deformation'}[case]
+    condition={'C0':'Synchronized','C1':'View B translated 2 mm','C2':'View B local deformation'}[case]
     axs[col].set(title=f'{case} {condition}\n3D Dice vs A {met["dice_A_reference"]:.3f}',xlabel='Axis0 voxel',ylabel='Axis1 voxel')
-fig.suptitle('Historical controlled stress experiment | 2026-10-08 | one case per condition\nSame seed, initialization and5001 updates; not a population estimate',fontsize=12)
+fig.suptitle('Historical controlled stress experiment | 2026-10-08 | one case per condition\nSame seed, initialization and 5001 updates; not a population estimate',fontsize=12)
 save(fig,'05_historical_stress.png','Previously executed C0/C1/C2 results under the same initialization, resolution and author geometry. MIPs collapse axis2; scores are full3D Dice against reference A. C1/C2 perturbation input magnitudes differ, so their difficulty cannot be ranked.')
 manifest={'purpose':'AT3 classroom reproduction, general readable figures; no journal-specific compliance claim','canvas_note':'Figure01 intentionally uses a tight bounding box with padding to retain all3D axis labels; exported pixel sizes are recorded per figure',
 'transforms':'threshold strictly >0.5; marching cubes level0.5; nominal1.6mm voxel; MIPs; absolute projection residual; log loss scale; no smoothing/mesh repair','sample_unit':'one processed digital reference, one current run; three historical conditions on same case, not independent patients','inputs_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [run/'final_volume.npy',run/'final_projections.npy',ROOT/'data/evaluation_only/reference_A.npy']},'matplotlib_version':matplotlib.__version__,'numpy_version':np.__version__,'figures':records,'software_reference':'Kassis et al.2026, Scientific Agent Skills, arXiv2609.00065 https://doi.org/10.48550/arXiv.2609.00065'}
